@@ -72,6 +72,15 @@
                 <div class="choice-text">MENOS</div>
               </div>
             </div>
+
+            <!-- Indicadores móviles permanentes -->
+            <div class="mobile-indicator mobile-higher">
+              <span class="mobile-text">MÁS ↑</span>
+            </div>
+            
+            <div class="mobile-indicator mobile-lower">
+              <span class="mobile-text">MENOS ↓</span>
+            </div>
           </div>
         </div>
 
@@ -614,10 +623,47 @@ export default {
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
 
+/* Indicadores móviles permanentes */
+.mobile-indicator {
+  display: none;
+  position: absolute;
+  left: 1rem;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.mobile-higher {
+  top: 25%;
+  transform: translateY(-50%);
+}
+
+.mobile-lower {
+  bottom: 25%;
+  transform: translateY(50%);
+}
+
+.mobile-text {
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  letter-spacing: 1px;
+}
+
 @media (max-width: 768px) {
   .players-container {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
+  }
+  
+  /* Mostrar indicadores móviles */
+  .mobile-indicator {
+    display: block;
   }
   
   .floating-back-btn {
@@ -672,6 +718,16 @@ export default {
 }
 
 @media (max-width: 480px) {
+  
+  /* Ajustar indicadores móviles para pantallas pequeñas */
+  .mobile-text {
+    font-size: 0.8rem;
+  }
+  
+  .mobile-indicator {
+    padding: 0.4rem 0.8rem;
+    left: 0.8rem;
+  }
   
   .floating-back-btn {
     top: 1rem;
