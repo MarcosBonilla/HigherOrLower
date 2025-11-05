@@ -1,0 +1,19 @@
+{
+  "name": "Higher or Lower - Football Edition",
+  "short_name": "Higher or Lower",
+  "description": "Juego Higher or Lower de fútbol - Adivina si el siguiente jugador tiene más estadísticas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#4ecdc4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["games", "sports"],
+  "lang": "es"
+}
