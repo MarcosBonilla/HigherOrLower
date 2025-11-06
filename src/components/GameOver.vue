@@ -395,25 +395,164 @@ export default {
 }
 
 @media (max-width: 768px) {
+  .game-over {
+    padding: 1rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+  
   .game-over-card {
-    padding: 2rem;
-    margin: 1rem;
+    padding: 1.5rem;
+    margin: 0;
+    max-width: 100%;
+    max-height: none;
+    border-radius: 15px;
   }
   
   .game-over-title {
     font-size: 2rem;
+    margin-bottom: 1rem;
   }
   
   .score-value {
-    font-size: 3rem;
+    font-size: 2.5rem;
+  }
+  
+  .score-label {
+    font-size: 1rem;
+  }
+  
+  .game-mode-info {
+    font-size: 0.9rem;
+    margin-top: 0.8rem;
+  }
+  
+  .score-input h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .input-group {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .input-group input {
+    padding: 0.8rem;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+  
+  .save-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    width: 100%;
   }
   
   .action-buttons {
     flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+  
+  .play-again-btn, .menu-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
   }
   
   .stats-grid {
     grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .stat-number {
+    font-size: 1.8rem;
+  }
+  
+  .success-message {
+    font-size: 1.1rem;
+    padding: 0.8rem;
+  }
+  
+  .new-record-message {
+    font-size: 1rem;
+    padding: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-over {
+    padding: 0.8rem;
+  }
+  
+  .game-over-card {
+    padding: 1.2rem;
+    border-radius: 12px;
+  }
+  
+  .game-over-title {
+    font-size: 1.7rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .score-value {
+    font-size: 2.2rem;
+  }
+  
+  .score-label {
+    font-size: 0.9rem;
+  }
+  
+  .game-mode-info {
+    font-size: 0.8rem;
+  }
+  
+  .score-input h3 {
+    font-size: 1.1rem;
+  }
+  
+  .input-group input {
+    padding: 0.7rem;
+    font-size: 0.9rem;
+  }
+  
+  .save-btn {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  
+  .play-again-btn, .menu-btn {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .stat-number {
+    font-size: 1.6rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .game-over-card {
+    padding: 1rem;
+  }
+  
+  .game-over-title {
+    font-size: 1.5rem;
+  }
+  
+  .score-value {
+    font-size: 2rem;
+  }
+  
+  .play-again-btn, .menu-btn {
+    padding: 0.7rem;
+    font-size: 0.85rem;
   }
 }
 </style>

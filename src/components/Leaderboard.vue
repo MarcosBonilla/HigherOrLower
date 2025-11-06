@@ -213,7 +213,14 @@ export default {
 <style scoped>
 .leaderboard {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  overflow-x: hidden;
 }
 
 .leaderboard-container {
@@ -524,31 +531,175 @@ export default {
 }
 
 @media (max-width: 768px) {
+  .leaderboard {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0.8rem;
+  }
+  
+  .leaderboard-header {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .back-btn {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  
   .leaderboard-title {
-    font-size: 2rem;
+    font-size: 1.8rem;
+    margin: 0;
   }
   
   .mode-tabs {
-    gap: 0.25rem;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding: 0.2rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .mode-tabs::-webkit-scrollbar {
+    display: none;
   }
   
   .mode-tab {
-    padding: 0.6rem 1rem;
+    padding: 0.7rem 1rem;
     font-size: 0.8rem;
+    min-width: fit-content;
+    white-space: nowrap;
+  }
+  
+  .leaderboard-content {
+    padding: 0.8rem;
+    border-radius: 12px;
+  }
+  
+  .scores-list {
+    max-height: 50vh;
   }
   
   .scores-header, .score-item {
-    grid-template-columns: 50px 1fr 80px 100px;
-    gap: 0.5rem;
-    font-size: 0.9rem;
+    grid-template-columns: 40px 1fr 70px;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    padding: 0.8rem;
+  }
+  
+  .scores-header {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  
+  /* Ocultar fecha en mobile */
+  .play-date {
+    display: none;
+  }
+  
+  .player-score {
+    font-size: 1.1rem;
   }
   
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-value {
+    font-size: 1.6rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaderboard {
+    padding: 0.5rem;
+  }
+  
+  .leaderboard-header {
+    margin-bottom: 1rem;
+  }
+  
+  .back-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+  
+  .leaderboard-title {
+    font-size: 1.5rem;
+  }
+  
+  .mode-tab {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.75rem;
   }
   
   .leaderboard-content {
-    padding: 1rem;
+    padding: 0.6rem;
+  }
+  
+  .scores-header, .score-item {
+    grid-template-columns: 35px 1fr 60px;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    padding: 0.6rem;
+  }
+  
+  .player-score {
+    font-size: 1rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  
+  .stat-card {
+    padding: 0.8rem;
+  }
+  
+  .stat-value {
+    font-size: 1.4rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+  }
+  
+  .stats-summary h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .leaderboard-title {
+    font-size: 1.3rem;
+  }
+  
+  .mode-tab {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.7rem;
+  }
+  
+  .scores-header, .score-item {
+    grid-template-columns: 30px 1fr 55px;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.5rem;
+  }
+  
+  .player-score {
+    font-size: 0.9rem;
   }
 }
 </style>

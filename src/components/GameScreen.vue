@@ -656,140 +656,281 @@ export default {
 }
 
 @media (max-width: 768px) {
+  .game-content {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height */
+    overflow: hidden;
+  }
+  
   .players-container {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
+    height: 100vh;
+    height: 100dvh;
   }
   
-  /* Mostrar indicadores móviles */
+  .player-half {
+    height: 50vh;
+    height: 50dvh;
+    position: relative;
+  }
+  
+  .player-container {
+    height: 100%;
+    width: 100%;
+  }
+  
+  /* Mejorar áreas de elección en mobile */
+  .choice-area {
+    opacity: 0.85; /* Más visible en mobile */
+    height: 35%; /* Área más grande para touch */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .choice-higher {
+    top: 0;
+    background: linear-gradient(180deg, rgba(76, 175, 80, 0.9) 0%, rgba(76, 175, 80, 0.4) 100%);
+  }
+  
+  .choice-lower {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(244, 67, 54, 0.9) 0%, rgba(244, 67, 54, 0.4) 100%);
+  }
+  
+  .choice-content {
+    transform: none; /* Sin animaciones complejas en mobile */
+  }
+  
+  /* Mostrar indicadores móviles siempre */
   .mobile-indicator {
-    display: block;
+    display: flex;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.6);
   }
   
-  .floating-back-btn {
-    top: 1.5rem;
-    left: 1.5rem;
-    padding: 0.8rem 1.2rem;
-    font-size: 0.9rem;
-  }
-  
-  .floating-score {
-    top: 1.5rem;
-    right: 1.5rem;
-    padding: 0.8rem 1.2rem;
-  }
-  
-  .score-value {
-    font-size: 1.8rem;
-  }
-  
-  .game-mode {
-    font-size: 0.8rem;
-  }
-  
-  .vs-center {
-    padding: 1rem;
-  }
-  
-  .vs-text {
-    font-size: 2rem;
-  }
-  
-  .player-name {
-    font-size: 2rem;
-  }
-  
-  .stat-value {
-    font-size: 3rem;
-  }
-  
-  .choice-icon {
-    font-size: 2rem;
-  }
-  
-  .choice-text {
-    font-size: 1.5rem;
-  }
-  
-  .result-indicator {
-    font-size: 1rem;
-    padding: 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  
-  /* Ajustar indicadores móviles para pantallas pequeñas */
-  .mobile-text {
-    font-size: 0.8rem;
-  }
-  
-  .mobile-indicator {
-    padding: 0.4rem 0.8rem;
-    left: 0.8rem;
-  }
-  
+  /* Botones flotantes mejor posicionados */
   .floating-back-btn {
     top: 1rem;
     left: 1rem;
-    padding: 0.7rem 1rem;
-    font-size: 0.8rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    z-index: 60;
   }
   
   .floating-score {
     top: 1rem;
     right: 1rem;
-    padding: 0.7rem 1rem;
+    padding: 0.6rem 1rem;
+    z-index: 60;
   }
   
   .score-value {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
   
   .game-mode {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
   
+  /* VS Center más compacto */
   .vs-center {
-    padding: 0.8rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: 15px;
   }
   
   .vs-text {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
   }
   
+  /* Texto de jugadores más legible */
   .player-name {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    padding: 0 1rem;
   }
   
   .stat-value {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
+    margin: 0.5rem 0;
   }
   
   .stat-label {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
   
+  /* Íconos y texto de elección más grandes */
   .choice-icon {
-    font-size: 1.5rem;
+    font-size: 2.2rem;
     margin-bottom: 0.5rem;
   }
   
   .choice-text {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  
+  .result-indicator {
+    font-size: 1rem;
+    padding: 0.7rem;
+    border-radius: 12px;
+  }
+  
+  /* Mejorar las secciones de estadísticas */
+  .player-stat, .question-section {
+    padding: 1.5rem 1rem;
+    background: rgba(0, 0, 0, 0.8);
   }
   
   .question-mark {
-    font-size: 3rem;
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ajustes para pantallas pequeñas */
+  .mobile-text {
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+  
+  .mobile-indicator {
+    padding: 0.4rem 0.7rem;
+    left: 0.7rem;
+    font-size: 0.75rem;
+    border-radius: 8px;
+  }
+  
+  .floating-back-btn {
+    top: 0.8rem;
+    left: 0.8rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  
+  .floating-score {
+    top: 0.8rem;
+    right: 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+  
+  .score-value {
+    font-size: 1.4rem;
+  }
+  
+  .game-mode {
+    font-size: 0.65rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .vs-center {
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+  }
+  
+  .vs-text {
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+  }
+  
+  .player-name {
+    font-size: 1.4rem;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+    padding: 0 0.8rem;
+  }
+  
+  .stat-value {
+    font-size: 2.2rem;
+    margin: 0.3rem 0;
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+  }
+  
+  .choice-area {
+    height: 40%; /* Área más grande en pantallas pequeñas */
+  }
+  
+  .choice-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .choice-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  
+  .question-mark {
+    font-size: 2.2rem;
   }
   
   .player-stat, .question-section {
-    padding: 1.5rem;
+    padding: 1.2rem 0.8rem;
+  }
+  
+  .result-indicator {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+    border-radius: 10px;
+    min-width: 80px;
   }
   
   .continue-section {
-    bottom: 5rem;
+    bottom: 4rem;
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Ajustes para pantallas muy pequeñas */
+  .player-name {
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+  
+  .choice-icon {
+    font-size: 1.6rem;
+  }
+  
+  .choice-text {
+    font-size: 1rem;
+  }
+  
+  .vs-text {
+    font-size: 1.2rem;
+  }
+  
+  .mobile-indicator {
+    padding: 0.3rem 0.6rem;
+    left: 0.5rem;
+    font-size: 0.7rem;
+  }
+  
+  .floating-back-btn, .floating-score {
+    top: 0.6rem;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.7rem;
+  }
+  
+  .floating-back-btn {
+    left: 0.6rem;
+  }
+  
+  .floating-score {
+    right: 0.6rem;
   }
 }
 </style>

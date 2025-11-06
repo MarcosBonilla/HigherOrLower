@@ -43,28 +43,28 @@ export default {
           title: 'GOLES',
           description: '¿Quién metió más goles?',
           icon: '⚽',
-          playerImage: 'https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
+          playerImage: 'https://wallpapers.com/images/high/bwin-white-jersey-cristiano-ronaldo-iphone-1mij6b7is0i5sydf.webp'
         },
         {
           id: 'trophies',
           title: 'TROFEOS',
           description: '¿Quién ganó más títulos?',
-          icon: '🏆',
-          playerImage: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
+          icon: '🏆', 
+          playerImage: 'https://wallpapers.com/images/high/messi-2021-pointing-upwards-wufa57wvm2bq96ay.webp'
         },
         {
           id: 'assists',
           title: 'ASISTENCIAS',
           description: '¿Quién dio más pases de gol?',
           icon: '🎯',
-          playerImage: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
+          playerImage: 'https://wallpapers.com/images/high/uruguay-national-football-team-luis-and-diego-eqplrqhx6488j231.webp'
         },
         {
           id: 'matches',
           title: 'PARTIDOS',
           description: '¿Quién jugó más partidos?',
           icon: '🏟️',
-          playerImage: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'
+          playerImage: 'https://wallpapers.com/images/high/neymar-3852-x-2332-background-y0rm2bx3vgn6kjaj.webp'
         }
       ]
     }
@@ -306,18 +306,67 @@ export default {
 }
 
 @media (max-width: 768px) {
+  .main-menu {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height para mobile */
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  .header-overlay {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 100%);
+    padding: 1rem;
+    z-index: 15;
+    backdrop-filter: blur(10px);
+  }
+  
   .game-modes {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(4, 1fr);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 120px); /* Altura mínima menos el header */
+    width: 100vw;
+    grid-template-columns: none;
+    grid-template-rows: none;
   }
   
   .mode-section {
     border-right: none !important;
     border-bottom: 2px solid rgba(255,255,255,0.1);
+    min-height: 25vh; /* Altura mínima para cada sección */
+    height: auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
   .mode-section:last-child {
     border-bottom: none;
+  }
+  
+  .mode-section:hover {
+    transform: none; /* Desactivar hover transform en mobile */
+  }
+  
+  .mode-overlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 25vh;
+    background: linear-gradient(
+      135deg, 
+      rgba(0,0,0,0.8) 0%, 
+      rgba(0,0,0,0.6) 50%, 
+      rgba(0,0,0,0.8) 100%
+    );
+    filter: grayscale(0%); /* Sin filtro en mobile */
+  }
+  
+  .mode-content {
+    transform: none; /* Sin transform inicial en mobile */
+    padding: 2rem 1rem;
   }
   
   .title {
@@ -331,46 +380,70 @@ export default {
   
   .mode-title {
     font-size: 1.8rem;
+    margin-bottom: 0.5rem;
   }
   
   .mode-icon {
     font-size: 2.5rem;
+    margin-bottom: 0.5rem;
   }
   
   .mode-description {
     font-size: 0.9rem;
-    max-width: 200px;
-  }
-  
-  .header-overlay {
-    padding: 1rem;
+    max-width: 300px;
+    opacity: 1; /* Siempre visible en mobile */
   }
   
   .floating-ranking-btn {
+    position: fixed;
     top: 1.5rem;
     right: 1.5rem;
     width: 50px;
     height: 50px;
     font-size: 1.2rem;
+    z-index: 25;
   }
 }
 
 @media (max-width: 480px) {
+  .header-overlay {
+    padding: 0.75rem;
+  }
+  
   .title {
     font-size: 1.7rem;
     letter-spacing: 1px;
+    margin-bottom: 0.25rem;
   }
   
   .subtitle {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .mode-section {
+    min-height: 22vh;
+  }
+  
+  .mode-overlay {
+    min-height: 22vh;
   }
   
   .mode-title {
     font-size: 1.5rem;
   }
   
+  .mode-icon {
+    font-size: 2rem;
+  }
+  
+  .mode-description {
+    font-size: 0.8rem;
+    max-width: 250px;
+  }
+  
   .mode-content {
-    padding: 1rem;
+    padding: 1.5rem 1rem;
   }
   
   .floating-ranking-btn {
@@ -379,6 +452,33 @@ export default {
     width: 45px;
     height: 45px;
     font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .mode-section {
+    min-height: 20vh;
+  }
+  
+  .mode-overlay {
+    min-height: 20vh;
+  }
+  
+  .mode-content {
+    padding: 1rem 0.75rem;
+  }
+  
+  .mode-title {
+    font-size: 1.3rem;
+  }
+  
+  .mode-icon {
+    font-size: 1.8rem;
+  }
+  
+  .mode-description {
+    font-size: 0.75rem;
+    max-width: 220px;
   }
 }
 </style>
